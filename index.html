@@ -1,0 +1,554 @@
+```html
+.7 2.7-1.3.6-2.1 1.4-2.7Z" fill="#e9d8ff"/></svg></div><div><h1>YourCalories</h1><small>GM STUDIOS · YOUR DAILY TRACKER</small></div></div>
+ <div class="top-actions"><button class="ghost" onclick="exportData()">Eksport danych</button><button class="primary" onclick="openFood('Śniadanie')">+ Dodaj posiłek</button></div>
+</header>
+<section id="view-home" class="view active">
+ <div class="layout">
+  <div class="col">
+   <div class="card">
+    <div class="card-head"><div><h2>Dzisiejsze podsumowanie</h2><div class="sub" id="todayLabel"></div></div><span class="pill">🎯 Twój cel</span></div>
+    <div class="calorie-hero">
+     <div class="ring"><svg viewBox="0 0 160 160"><defs><linearGradient id="grad"><stop stop-color="#a56bff"/><stop offset="1" stop-color="#e58bff"/></linearGradient></defs><circle class="track" cx="80" cy="80" r="70"/><circle class="progress" id="calorieProgress" cx="80" cy="80" r="70"/></svg><div class="ring-center"><strong id="eatenKcal">0</strong><span>kcal zjedzone</span></div></div>
+     <div class="hero-info"><div class="big"><span id="remainingKcal">0</span> kcal</div><p>pozostało do dziennego celu</p><div class="remaining">✨ Cel: <b id="goalKcal">0 kcal</b></div></div>
+    </div>
+    <div class="macros">
+     <div class="macro"><div class="macro-top"><span>Białko</span><span id="proteinPct">0%</span></div><strong><span id="proteinVal">0</span><small> g</small></strong><div class="bar"><i id="proteinBar"></i></div></div>
+     <div class="macro"><div class="macro-top"><span>Węglowodany</span><span id="carbsPct">0%</span></div><strong><span id="carbsVal">0</span><small> g</small></strong><div class="bar"><i id="carbsBar"></i></div></div>
+     <div class="macro"><div class="macro-top"><span>Tłuszcze</span><span id="fatPct">0%</span></div><strong><span id="fatVal">0</span><small> g</small></strong><div class="bar"><i id="fatBar"></i></div></div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h2>🍽️ Dziennik posiłków</h2><button class="ghost" onclick="openFood('Przekąski')">+ Dodaj</button></div>
+    <div class="meal-list" id="mealList"><div class="empty">Nie dodano jeszcze żadnych posiłków.</div></div>
+   </div>
+  </div>
+  <div class="col">
+   <div class="card">
+    <div class="card-head"><h2>⚡ Szybkie dodawanie</h2></div>
+    <div class="quick-grid">
+     <button class="quick" onclick="openFood('Śniadanie')">🍳<b>Śniadanie</b><span>Dodaj posiłek</span></button>
+     <button class="quick" onclick="openFood('Obiad')">🥗<b>Obiad</b><span>Dodaj posiłek</span></button>
+     <button class="quick" onclick="openFood('Kolacja')">🌙<b>Kolacja</b><span>Dodaj posiłek</span></button>
+     <button class="quick" onclick="openFood('Przekąski')">🍎<b>Przekąska</b><span>Dodaj produkt</span></button>
+    </div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h2>💊 Kreatyna</h2><span class="pill">Codzienny tracker</span></div>
+    <div class="creatine"><div><b style="font-size:13px">Dzisiejsza porcja</b><div class="sub" id="creatineStatus">Odhacz, jeśli już przyjęta</div></div><button class="toggle" id="creatineToggle" onclick="toggleCreatine()" aria-label="Oznacz kreatynę"></button></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h2>💡 Mała wskazówka</h2></div>
+    <div class="tip"><div class="tip-icon">🥤</div><div><b style="font-size:12px">Pamiętaj o nawodnieniu!</b><p>Regularne picie wody wspiera koncentrację, trening i codzienne samopoczucie.</p></div></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h2>📊 Ostatnie dni</h2><button class="ghost" onclick="showView('stats',document.querySelectorAll('.nav button')[2])">Historia</button></div>
+    <div id="miniHistory"><div class="empty">Twoje podsumowania pojawią się tutaj.</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="view-food" class="view">
+ <div class="card">
+  <div class="card-head"><div><h2>🥑 Baza produktów</h2><div class="sub">Wartości odżywcze na 100 g produktu</div></div><button class="primary" onclick="openCustom()">+ Własny produkt</button></div>
+  <div class="field"><label>SZUKAJ PRODUKTU</label><input id="foodSearch" placeholder="Np. banan, ryż, kurczak..." oninput="renderFoodDatabase()"></div>
+  <div class="tabs" style="margin-top:14px"><button class="tab active" data-cat="Wszystkie" onclick="setCategory(this)">Wszystkie</button><button class="tab" data-cat="Nabiał" onclick="setCategory(this)">Nabiał</button><button class="tab" data-cat="Mięso" onclick="setCategory(this)">Mięso</button><button class="tab" data-cat="Owoce" onclick="setCategory(this)">Owoce</button><button class="tab" data-cat="Warzywa" onclick="setCategory(this)">Warzywa</button><button class="tab" data-cat="Produkty zbożowe" onclick="setCategory(this)">Zbożowe</button><button class="tab" data-cat="Inne" onclick="setCategory(this)">Inne</button></div>
+  <div class="food-results" id="databaseList"></div>
+ </div>
+</section>
+<section id="view-stats" class="view">
+ <div class="layout">
+  <div class="card"><div class="card-head"><h2>📅 Historia kalorii</h2><span class="pill">Ostatnie 7 dni z wpisami</span></div><div id="historyList"></div></div>
+  <div class="card"><div class="card-head"><h2>💾 Twoje dane</h2></div><p class="notice">Dane zapisują się automatycznie w pamięci tej przeglądarki. Możesz wyeksportować kopię zapasową i zaimportować ją na innym urządzeniu.</p><div style="display:grid;gap:9px;margin-top:16px"><button class="primary" onclick="exportData()">Pobierz kopię danych</button><label class="ghost" style="text-align:center;cursor:pointer">Wczytaj kopię danych<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div><div class="notice" style="margin-top:12px">Uwaga: sama strona na GitHub Pages nie synchronizuje automatycznie danych między telefonem i komputerem.</div></div>
+ </div>
+</section>
+<section id="view-profile" class="view">
+ <div class="layout">
+  <div class="card"><div class="card-head"><h2>👤 Twój profil</h2><button class="primary" onclick="openSetup(true)">Edytuj profil</button></div><div id="profileSummary"></div></div>
+  <div class="card"><div class="card-head"><h2>⚙️ Ustawienia danych</h2></div><p class="notice">Możesz pobrać kopię danych albo usunąć wszystkie zapisane informacje z tego urządzenia.</p><div style="display:grid;gap:10px;margin-top:16px"><button class="ghost" onclick="exportData()">Eksportuj dane</button><button class="ghost" onclick="document.getElementById('importFile').click()">Importuj dane</button><input id="importFile" type="file" accept="application/json" onchange="importData(event)" hidden><button class="ghost" style="border-color:#6a3444;color:#ff9baa" onclick="clearData()">Usuń wszystkie dane</button></div></div>
+ </div>
+</section>
+<div class="footer">YOURCALORIES · GM STUDIOS · TWOJE DANE, TWÓJ POSTĘP</div>
+</div>
+<nav class="nav">
+ <button class="active" onclick="showView('home',this)"><span>⌂</span>Start</button>
+ <button onclick="showView('food',this)"><span>🥑</span>Produkty</button>
+ <button onclick="showView('stats',this)"><span>▥</span>Historia</button>
+ <button onclick="showView('profile',this)"><span>☻</span>Profil</button>
+</nav>
+<div class="modal-back" id="foodModal">
+ <div class="modal">
+  <div class="modal-head"><h2>Dodaj produkt</h2><button class="close" onclick="closeModal('foodModal')">✕</button></div>
+  <div class="tabs"><button class="tab active" onclick="foodTab('search',this)">Baza produktów</button><button class="tab" onclick="foodTab('manual',this)">Wpisz ręcznie</button></div>
+  <div id="foodSearchPane"><div class="field"><label>WYSZUKAJ</label><input id="modalSearch" placeholder="Wpisz nazwę produktu..." oninput="renderModalFoods()"></div><div class="food-results" id="modalFoodResults"></div></div>
+  <div id="foodManualPane" style="display:none">
+   <div class="form-grid">
+    <div class="field full"><label>NAZWA PRODUKTU</label><input id="mName" placeholder="Np. Domowy obiad"></div>
+    <div class="field"><label>ILOŚĆ (G)</label><input id="mGrams" type="number" min="1" value="100"></div>
+    <div class="field"><label>KALORIE / 100 G</label><input id="mKcal" type="number" min="0" value="0"></div>
+    <div class="field"><label>BIAŁKO / 100 G</label><input id="mProtein" type="number" min="0" step=".1" value="0"></div>
+    <div class="field"><label>WĘGLOWODANY / 100 G</label><input id="mCarbs" type="number" min="0" step=".1" value="0"></div>
+    <div class="field"><label>TŁUSZCZE / 100 G</label><input id="mFat" type="number" min="0" step=".1" value="0"></div>
+    <div class="field"><label>POSIŁEK</label><select id="mMeal"><option>Śniadanie</option><option>Obiad</option><option>Kolacja</option><option>Przekąski</option></select></div>
+   </div><button class="primary" style="width:100%;margin-top:15px" onclick="addManualMeal()">Dodaj do dziennika</button>
+  </div>
+ </div>
+</div>
+<div class="modal-back" id="customModal">
+ <div class="modal">
+  <div class="modal-head"><h2>Dodaj własny produkt</h2><button class="close" onclick="closeModal('customModal')">✕</button></div>
+  <div class="form-grid">
+   <div class="field full"><label>NAZWA PRODUKTU</label><input id="cName" placeholder="Np. Ulubione płatki"></div>
+   <div class="field"><label>MARKA (OPCJONALNIE)</label><input id="cBrand" placeholder="Opcjonalnie"></div>
+   <div class="field"><label>KATEGORIA</label><select id="cCategory"><option>Nabiał</option><option>Mięso</option><option>Owoce</option><option>Warzywa</option><option>Produkty zbożowe</option><option>Inne</option></select></div>
+   <div class="field"><label>KALORIE / 100 G</label><input id="cKcal" type="number" min="0" value="0"></div>
+   <div class="field"><label>BIAŁKO / 100 G</label><input id="cProtein" type="number" min="0" step=".1" value="0"></div>
+   <div class="field"><label>WĘGLOWODANY / 100 G</label><input id="cCarbs" type="number" min="0" step=".1" value="0"></div>
+   <div class="field"><label>TŁUSZCZE / 100 G</label><input id="cFat" type="number" min="0" step=".1" value="0"></div>
+  </div><button class="primary" style="width:100%;margin-top:16px" onclick="saveCustomFood()">Zapisz produkt</button>
+ </div>
+</div>
+<div class="onboard" id="onboard">
+ <div class="setup">
+  <div class="setup-logo">✦</div><span class="pill">WITAJ W YOURCALORIES</span><h1>Stwórz swój plan</h1><p>Uzupełnij kilka informacji, aby oszacować dzienne zapotrzebowanie kaloryczne i cele makroskładników. To orientacyjne obliczenia, nie porada medyczna.</p>
+  <div class="stepdots"><i class="on"></i><i></i><i></i></div>
+  <div class="setup-step active">
+   <h3>01 · Podstawowe informacje</h3><div class="form-grid">
+    <div class="field full"><label>IMIĘ (OPCJONALNIE)</label><input id="pName" placeholder="Jak mamy się do Ciebie zwracać?"></div>
+    <div class="field"><label>WIEK</label><input id="pAge" type="number" min="15" max="100" placeholder="Np. 25"></div>
+    <div class="field"><label>PŁEĆ</label><select id="pSex"><option value="male">Mężczyzna</option><option value="female">Kobieta</option></select></div>
+    <div class="field"><label>WZROST (CM)</label><input id="pHeight" type="number" min="120" max="230" placeholder="Np. 180"></div>
+    <div class="field"><label>WAGA (KG)</label><input id="pWeight" type="number" min="35" max="300" step=".1" placeholder="Np. 75"></div>
+   </div>
+  </div>
+  <div class="setup-step">
+   <h3>02 · Twój cel i aktywność</h3><div class="form-grid">
+    <div class="field"><label>CEL</label><select id="pGoal"><option value="lose">Redukcja</option><option value="maintain">Utrzymanie wagi</option><option value="gain">Budowanie masy</option></select></div>
+    <div class="field"><label>AKTYWNOŚĆ NA CO DZIEŃ</label><select id="pActivity"><option value="1.2">Głównie siedzący tryb</option><option value="1.375">Lekka aktywność</option><option value="1.55">Umiarkowana aktywność</option><option value="1.725">Duża aktywność</option><option value="1.9">Bardzo duża aktywność</option></select></div>
+    <div class="field"><label>TRENINGI</label><select id="pTraining" onchange="toggleTrainingFields()"><option value="none">Brak</option><option value="gym">Siłownia</option><option value="calisthenics">Kalistenika</option><option value="both">Siłownia + kalistenika</option></select></div>
+    <div class="field" id="daysField"><label>DNI TRENINGOWE / TYDZIEŃ</label><select id="pDays"><option value="1">1 dzień</option><option value="2">2 dni</option><option value="3" selected>3 dni</option><option value="4">4 dni</option><option value="5">5 dni</option><option value="6">6 dni</option></select></div>
+   </div>
+  </div>
+  <div class="setup-step">
+   <h3>03 · Twój plan</h3><div id="previewPlan"></div><p class="notice">Wynik jest szacunkiem. Rzeczywiste zapotrzebowanie zależy m.in. od zdrowia, codziennego ruchu i indywidualnych różnic.</p>
+  </div>
+  <div class="setup-actions"><button class="ghost" id="backSetup" onclick="prevStep()">← Wstecz</button><button class="primary" id="nextSetup" onclick="nextStep()">Dalej →</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+  ```html
+.7 2.7-1.3.6-2.1 1.4-2.7Z" fill="#e9d8ff"/></svg></div><div><h1>YourCalories</h1><small>GM STUDIOS · YOUR DAILY TRACKER</small></div></div>
+ <div class="top-actions"><button class="ghost" onclick="exportData()">Eksport danych</button><button class="primary" onclick="openFood('Śniadanie')">+ Dodaj posiłek</button></div>
+</header>
+<section id="view-home" class="view active">
+ <div class="layout">
+  <div class="col">
+   <div class="card">
+    <div class="card-head"><div><h2>Dzisiejsze podsumowanie</h2><div class="sub" id="todayLabel"></div></div><span class="pill">🎯 Twój cel</span></div>
+    <div class="calorie-hero">
+     <div class="ring"><svg viewBox="0 0 160 160"><defs><linearGradient id="grad"><stop stop-color="#a56bff"/><stop offset="1" stop-color="#e58bff"/></linearGradient></defs><circle class="track" cx="80" cy="80" r="70"/><circle class="progress" id="calorieProgress" cx="80" cy="80" r="70"/></svg><div class="ring-center"><strong id="eatenKcal">0</strong><span>kcal zjedzone</span></div></div>
+     <div class="hero-info"><div class="big"><span id="remainingKcal">0</span> kcal</div><p>pozostało do dziennego celu</p><div class="remaining">✨ Cel: <b id="goalKcal">0 kcal</b></div></div>
+    </div>
+    <div class="macros">
+     <div class="macro"><div class="macro-top"><span>Białko</span><span id="proteinPct">0%</span></div><strong><span id="proteinVal">0</span><small> g</small></strong><div class="bar"><i id="proteinBar"></i></div></div>
+     <div class="macro"><div class="macro-top"><span>Węglowodany</span><span id="carbsPct">0%</span></div><strong><span id="carbsVal">0</span><small> g</small></strong><div class="bar"><i id="carbsBar"></i></div></div>
+     <div class="macro"><div class="macro-top"><span>Tłuszcze</span><span id="fatPct">0%</span></div><strong><span id="fatVal">0</span><small> g</small></strong><div class="bar"><i id="fatBar"></i></div></div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h2>🍽️ Dziennik posiłków</h2><button class="ghost" onclick="openFood('Przekąski')">+ Dodaj</button></div>
+    <div class="meal-list" id="mealList"><div class="empty">Nie dodano jeszcze żadnych posiłków.</div></div>
+   </div>
+  </div>
+  <div class="col">
+   <div class="card">
+    <div class="card-head"><h2>⚡ Szybkie dodawanie</h2></div>
+    <div class="quick-grid">
+     <button class="quick" onclick="openFood('Śniadanie')">🍳<b>Śniadanie</b><span>Dodaj posiłek</span></button>
+     <button class="quick" onclick="openFood('Obiad')">🥗<b>Obiad</b><span>Dodaj posiłek</span></button>
+     <button class="quick" onclick="openFood('Kolacja')">🌙<b>Kolacja</b><span>Dodaj posiłek</span></button>
+     <button class="quick" onclick="openFood('Przekąski')">🍎<b>Przekąska</b><span>Dodaj produkt</span></button>
+    </div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h2>💊 Kreatyna</h2><span class="pill">Codzienny tracker</span></div>
+    <div class="creatine"><div><b style="font-size:13px">Dzisiejsza porcja</b><div class="sub" id="creatineStatus">Odhacz, jeśli już przyjęta</div></div><button class="toggle" id="creatineToggle" onclick="toggleCreatine()" aria-label="Oznacz kreatynę"></button></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h2>💡 Mała wskazówka</h2></div>
+    <div class="tip"><div class="tip-icon">🥤</div><div><b style="font-size:12px">Pamiętaj o nawodnieniu!</b><p>Regularne picie wody wspiera koncentrację, trening i codzienne samopoczucie.</p></div></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h2>📊 Ostatnie dni</h2><button class="ghost" onclick="showView('stats',document.querySelectorAll('.nav button')[2])">Historia</button></div>
+    <div id="miniHistory"><div class="empty">Twoje podsumowania pojawią się tutaj.</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="view-food" class="view">
+ <div class="card">
+  <div class="card-head"><div><h2>🥑 Baza produktów</h2><div class="sub">Wartości odżywcze na 100 g produktu</div></div><button class="primary" onclick="openCustom()">+ Własny produkt</button></div>
+  <div class="field"><label>SZUKAJ PRODUKTU</label><input id="foodSearch" placeholder="Np. banan, ryż, kurczak..." oninput="renderFoodDatabase()"></div>
+  <div class="tabs" style="margin-top:14px"><button class="tab active" data-cat="Wszystkie" onclick="setCategory(this)">Wszystkie</button><button class="tab" data-cat="Nabiał" onclick="setCategory(this)">Nabiał</button><button class="tab" data-cat="Mięso" onclick="setCategory(this)">Mięso</button><button class="tab" data-cat="Owoce" onclick="setCategory(this)">Owoce</button><button class="tab" data-cat="Warzywa" onclick="setCategory(this)">Warzywa</button><button class="tab" data-cat="Produkty zbożowe" onclick="setCategory(this)">Zbożowe</button><button class="tab" data-cat="Inne" onclick="setCategory(this)">Inne</button></div>
+  <div class="food-results" id="databaseList"></div>
+ </div>
+</section>
+<section id="view-stats" class="view">
+ <div class="layout">
+  <div class="card"><div class="card-head"><h2>📅 Historia kalorii</h2><span class="pill">Ostatnie 7 dni z wpisami</span></div><div id="historyList"></div></div>
+  <div class="card"><div class="card-head"><h2>💾 Twoje dane</h2></div><p class="notice">Dane zapisują się automatycznie w pamięci tej przeglądarki. Możesz wyeksportować kopię zapasową i zaimportować ją na innym urządzeniu.</p><div style="display:grid;gap:9px;margin-top:16px"><button class="primary" onclick="exportData()">Pobierz kopię danych</button><label class="ghost" style="text-align:center;cursor:pointer">Wczytaj kopię danych<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div><div class="notice" style="margin-top:12px">Uwaga: sama strona na GitHub Pages nie synchronizuje automatycznie danych między telefonem i komputerem.</div></div>
+ </div>
+</section>
+<section id="view-profile" class="view">
+ <div class="layout">
+  <div class="card"><div class="card-head"><h2>👤 Twój profil</h2><button class="primary" onclick="openSetup(true)">Edytuj profil</button></div><div id="profileSummary"></div></div>
+  <div class="card"><div class="card-head"><h2>⚙️ Ustawienia danych</h2></div><p class="notice">Możesz pobrać kopię danych albo usunąć wszystkie zapisane informacje z tego urządzenia.</p><div style="display:grid;gap:10px;margin-top:16px"><button class="ghost" onclick="exportData()">Eksportuj dane</button><button class="ghost" onclick="document.getElementById('importFile').click()">Importuj dane</button><input id="importFile" type="file" accept="application/json" onchange="importData(event)" hidden><button class="ghost" style="border-color:#6a3444;color:#ff9baa" onclick="clearData()">Usuń wszystkie dane</button></div></div>
+ </div>
+</section>
+<div class="footer">YOURCALORIES · GM STUDIOS · TWOJE DANE, TWÓJ POSTĘP</div>
+</div>
+<nav class="nav">
+ <button class="active" onclick="showView('home',this)"><span>⌂</span>Start</button>
+ <button onclick="showView('food',this)"><span>🥑</span>Produkty</button>
+ <button onclick="showView('stats',this)"><span>▥</span>Historia</button>
+ <button onclick="showView('profile',this)"><span>☻</span>Profil</button>
+</nav>
+<div class="modal-back" id="foodModal">
+ <div class="modal">
+  <div class="modal-head"><h2>Dodaj produkt</h2><button class="close" onclick="closeModal('foodModal')">✕</button></div>
+  <div class="tabs"><button class="tab active" onclick="foodTab('search',this)">Baza produktów</button><button class="tab" onclick="foodTab('manual',this)">Wpisz ręcznie</button></div>
+  <div id="foodSearchPane"><div class="field"><label>WYSZUKAJ</label><input id="modalSearch" placeholder="Wpisz nazwę produktu..." oninput="renderModalFoods()"></div><div class="food-results" id="modalFoodResults"></div></div>
+  <div id="foodManualPane" style="display:none">
+   <div class="form-grid">
+    <div class="field full"><label>NAZWA PRODUKTU</label><input id="mName" placeholder="Np. Domowy obiad"></div>
+    <div class="field"><label>ILOŚĆ (G)</label><input id="mGrams" type="number" min="1" value="100"></div>
+    <div class="field"><label>KALORIE / 100 G</label><input id="mKcal" type="number" min="0" value="0"></div>
+    <div class="field"><label>BIAŁKO / 100 G</label><input id="mProtein" type="number" min="0" step=".1" value="0"></div>
+    <div class="field"><label>WĘGLOWODANY / 100 G</label><input id="mCarbs" type="number" min="0" step=".1" value="0"></div>
+    <div class="field"><label>TŁUSZCZE / 100 G</label><input id="mFat" type="number" min="0" step=".1" value="0"></div>
+    <div class="field"><label>POSIŁEK</label><select id="mMeal"><option>Śniadanie</option><option>Obiad</option><option>Kolacja</option><option>Przekąski</option></select></div>
+   </div><button class="primary" style="width:100%;margin-top:15px" onclick="addManualMeal()">Dodaj do dziennika</button>
+  </div>
+ </div>
+</div>
+<div class="modal-back" id="customModal">
+ <div class="modal">
+  <div class="modal-head"><h2>Dodaj własny produkt</h2><button class="close" onclick="closeModal('customModal')">✕</button></div>
+  <div class="form-grid">
+   <div class="field full"><label>NAZWA PRODUKTU</label><input id="cName" placeholder="Np. Ulubione płatki"></div>
+   <div class="field"><label>MARKA (OPCJONALNIE)</label><input id="cBrand" placeholder="Opcjonalnie"></div>
+   <div class="field"><label>KATEGORIA</label><select id="cCategory"><option>Nabiał</option><option>Mięso</option><option>Owoce</option><option>Warzywa</option><option>Produkty zbożowe</option><option>Inne</option></select></div>
+   <div class="field"><label>KALORIE / 100 G</label><input id="cKcal" type="number" min="0" value="0"></div>
+   <div class="field"><label>BIAŁKO / 100 G</label><input id="cProtein" type="number" min="0" step=".1" value="0"></div>
+   <div class="field"><label>WĘGLOWODANY / 100 G</label><input id="cCarbs" type="number" min="0" step=".1" value="0"></div>
+   <div class="field"><label>TŁUSZCZE / 100 G</label><input id="cFat" type="number" min="0" step=".1" value="0"></div>
+  </div><button class="primary" style="width:100%;margin-top:16px" onclick="saveCustomFood()">Zapisz produkt</button>
+ </div>
+</div>
+<div class="onboard" id="onboard">
+ <div class="setup">
+  <div class="setup-logo">✦</div><span class="pill">WITAJ W YOURCALORIES</span><h1>Stwórz swój plan</h1><p>Uzupełnij kilka informacji, aby oszacować dzienne zapotrzebowanie kaloryczne i cele makroskładników. To orientacyjne obliczenia, nie porada medyczna.</p>
+  <div class="stepdots"><i class="on"></i><i></i><i></i></div>
+  <div class="setup-step active">
+   <h3>01 · Podstawowe informacje</h3><div class="form-grid">
+    <div class="field full"><label>IMIĘ (OPCJONALNIE)</label><input id="pName" placeholder="Jak mamy się do Ciebie zwracać?"></div>
+    <div class="field"><label>WIEK</label><input id="pAge" type="number" min="15" max="100" placeholder="Np. 25"></div>
+    <div class="field"><label>PŁEĆ</label><select id="pSex"><option value="male">Mężczyzna</option><option value="female">Kobieta</option></select></div>
+    <div class="field"><label>WZROST (CM)</label><input id="pHeight" type="number" min="120" max="230" placeholder="Np. 180"></div>
+    <div class="field"><label>WAGA (KG)</label><input id="pWeight" type="number" min="35" max="300" step=".1" placeholder="Np. 75"></div>
+   </div>
+  </div>
+  <div class="setup-step">
+   <h3>02 · Twój cel i aktywność</h3><div class="form-grid">
+    <div class="field"><label>CEL</label><select id="pGoal"><option value="lose">Redukcja</option><option value="maintain">Utrzymanie wagi</option><option value="gain">Budowanie masy</option></select></div>
+    <div class="field"><label>AKTYWNOŚĆ NA CO DZIEŃ</label><select id="pActivity"><option value="1.2">Głównie siedzący tryb</option><option value="1.375">Lekka aktywność</option><option value="1.55">Umiarkowana aktywność</option><option value="1.725">Duża aktywność</option><option value="1.9">Bardzo duża aktywność</option></select></div>
+    <div class="field"><label>TRENINGI</label><select id="pTraining" onchange="toggleTrainingFields()"><option value="none">Brak</option><option value="gym">Siłownia</option><option value="calisthenics">Kalistenika</option><option value="both">Siłownia + kalistenika</option></select></div>
+    <div class="field" id="daysField"><label>DNI TRENINGOWE / TYDZIEŃ</label><select id="pDays"><option value="1">1 dzień</option><option value="2">2 dni</option><option value="3" selected>3 dni</option><option value="4">4 dni</option><option value="5">5 dni</option><option value="6">6 dni</option></select></div>
+   </div>
+  </div>
+  <div class="setup-step">
+   <h3>03 · Twój plan</h3><div id="previewPlan"></div><p class="notice">Wynik jest szacunkiem. Rzeczywiste zapotrzebowanie zależy m.in. od zdrowia, codziennego ruchu i indywidualnych różnic.</p>
+  </div>
+  <div class="setup-actions"><button class="ghost" id="backSetup" onclick="prevStep()">← Wstecz</button><button class="primary" id="nextSetup" onclick="nextStep()">Dalej →</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* Mobile-first usability refinements */
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{min-width:320px;overscroll-behavior-y:contain}
+button,input,select{touch-action:manipulation}
+button{min-height:42px}
+.field input,.field select{font-size:16px;min-height:46px}
+.app{width:100%;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.card{min-width:0}
+.meal-main{overflow:hidden}
+.modal-back{align-items:flex-end;padding:0}
+.modal{width:100%;max-width:640px;max-height:min(92dvh,900px);border-radius:23px 23px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.food-results{max-height:34dvh}
+.onboard{padding:12px;align-items:flex-start}
+.setup{margin:auto 0;width:100%;max-width:680px;max-height:calc(100dvh - 24px);overflow:auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.nav{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right));padding-bottom:calc(8px + env(safe-area-inset-bottom));gap:2px}
+.nav button{min-width:0;min-height:54px;padding:7px 5px;font-size:11px;white-space:nowrap}
+.nav span{font-size:19px}
+.top{align-items:flex-start}
+.top-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){
+  .app{padding-top:13px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .top{gap:8px;margin-bottom:15px}
+  .brand{gap:8px;min-width:0}
+  .logo{width:39px;height:39px;flex:0 0 39px;border-radius:13px}
+  .brand h1{font-size:16px}
+  .brand small{font-size:9px;letter-spacing:1px}
+  .top-actions .primary{padding:10px 11px;font-size:12px;white-space:nowrap}
+  .layout{gap:12px}
+  .col{gap:12px}
+  .card{padding:14px;border-radius:17px}
+  .card-head{align-items:flex-start;margin-bottom:13px}
+  .card h2,.card h3{font-size:14px}
+  .calorie-hero{gap:10px}
+  .ring{width:112px;height:112px;flex-basis:112px}
+  .ring svg{width:112px;height:112px}
+  .ring-center strong{font-size:21px}
+  .ring-center span{font-size:9px}
+  .hero-info .big{font-size:22px}
+  .hero-info p{font-size:11px;margin-bottom:9px}
+  .remaining{font-size:10px;padding:7px 8px}
+  .macros{gap:6px;margin-top:13px}
+  .macro{padding:8px 7px;border-radius:11px}
+  .macro-top{font-size:9px}
+  .macro strong{font-size:14px;margin:5px 0}
+  .macro strong small{font-size:10px}
+  .meal{gap:8px;padding:9px}
+  .meal-emoji{width:35px;height:35px;flex:0 0 35px;font-size:17px}
+  .meal-main strong{font-size:12px}
+  .meal-main small{font-size:10px}
+  .meal-kcal{font-size:12px}
+  .delete{min-width:30px}
+  .quick{padding:12px}
+  .quick b{font-size:12px}
+  .statline{font-size:11px}
+  .form-grid{grid-template-columns:1fr;gap:10px}
+  .full{grid-column:auto}
+  .setup h1{font-size:21px}
+  .setup p{font-size:12px}
+}
+@media(max-width:360px){
+  .brand small{display:none}
+  .top-actions .primary{font-size:11px;padding:9px}
+  .ring{width:100px;height:100px;flex-basis:100px}
+  .ring svg{width:100px;height:100px}
+  .ring-center strong{font-size:19px}
+  .hero-info .big{font-size:20px}
+  .nav button{font-size:10px}
+}
+@media(min-width:601px) and (max-width:850px){
+  .app{padding-bottom:100px}
+  .modal-back{align-items:center;padding:16px}
+  .modal{border-radius:23px;width:min(590px,100%);padding:22px}
+}
+
+</style>
+</head>
+<body>
+<div class="loading-screen" id="splash"><div class="splash"><div class="splash-mark">✦</div><h1>YourCalories</h1><p>for everyone · GM Studios</p></div></div>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8c1.4 3.1 3.2 4.8 6.3 6.1-3.1 1.3-4.9 3.1-6.3 6.2-1.3-3.1-3.1-4.9-6.2-6.2C8.9 7.6 10.7 5.9 12 2.8Z" fill="white"/><path d="M18.5 15.5c.6 1.4 1.4 2.2 2.7 2.7-1.3.6-2.1 1.4-2.7 2.8-.6-1.4-1.4-2.2-2.8-2.8 1.4-.5 2.2-1.3 2.8-2.7Z" fill="white" opacity=".8"/></svg></div><div><h1>YourCalories</h1><small>for everyone · GM Studios</small></div></div>
+ <div class="top-actions"><button class="ghost" onclick="openSetup()">⚙ Profil</button><button class="primary" onclick="openFood()">＋ Dodaj posiłek</button></div>
+</header>
+<main>
+<section class="view active" id="view-home">
+ <div class="layout">
+  <div class="col">
+   <div class="card">
+    <div class="card-head"><div><h2>Twój dzisiejszy bilans</h2><div class="today" id="todayLabel"></div></div><span class="pill" id="goalPill">Cel dzienny</span></div>
+    <div class="calorie-hero">
+     <div class="ring"><svg viewBox="0 0 160 160"><defs><linearGradient id="grad"><stop stop-color="#8050d6"/><stop offset="1" stop-color="#d18cff"/></linearGradient></defs><circle class="track" cx="80" cy="80" r="70"/><circle class="progress" id="ringProgress" cx="80" cy="80" r="70"/></svg><div class="ring-center"><strong id="eaten">0</strong><span>kcal zjedzone</span></div></div>
+     <div class="hero-info"><div class="big" id="remaining">—</div><p>pozostało do Twojego celu</p><div class="remaining">✦ Cel: <b id="targetKcal">— kcal</b></div></div>
+    </div>
+    <div class="macros">
+     <div class="macro"><div class="macro-top"><span>Białko</span><span id="proteinPct">0%</span></div><strong><span id="protein">0</span><small> / <span id="proteinGoal">0</span> g</small></strong><div class="bar"><i id="proteinBar"></i></div></div>
+     <div class="macro"><div class="macro-top"><span>Węglowodany</span><span id="carbPct">0%</span></div><strong><span id="carbs">0</span><small> / <span id="carbGoal">0</span> g</small></strong><div class="bar"><i id="carbBar"></i></div></div>
+     <div class="macro"><div class="macro-top"><span>Tłuszcze</span><span id="fatPct">0%</span></div><strong><span id="fats">0</span><small> / <span id="fatGoal">0</span> g</small></strong><div class="bar"><i id="fatBar"></i></div></div>
+    </div>
+   </div>
+   <div class="card"><div class="card-head"><h2>Dziennik posiłków</h2><button class="ghost" onclick="openFood()">＋ Dodaj</button></div><div class="meal-list" id="mealList"></div></div>
+  </div>
+  <div class="col">
+   <div class="card"><div class="card-head"><h2>Szybkie dodawanie</h2><span class="sub">Jedno kliknięcie</span></div><div class="quick-grid">
+    <button class="quick" onclick="openFood('Śniadanie')">🍳<b>Śniadanie</b><span>Dodaj posiłek</span></button>
+    <button class="quick" onclick="openFood('Obiad')">🥗<b>Obiad</b><span>Dodaj posiłek</span></button>
+    <button class="quick" onclick="openFood('Kolacja')">🌙<b>Kolacja</b><span>Dodaj posiłek</span></button>
+    <button class="quick" onclick="openFood('Przekąski')">🍎<b>Przekąska</b><span>Dodaj posiłek</span></button>
+   </div></div>
+   <div class="card"><div class="card-head"><h2>Twój plan</h2><span class="pill" id="goalName">—</span></div><div class="statline"><span>Zapotrzebowanie (TDEE)</span><b id="tdee">—</b></div><div class="statline"><span>Cel kalorii</span><b id="planKcal">—</b></div><div class="statline"><span>Trening</span><b id="training">—</b></div><div class="statline"><span>Wzrost / waga</span><b id="bodyStats">—</b></div></div>
+   <div class="card"><div class="card-head"><h2>Tip na dziś</h2><span>✦</span></div><div class="tip"><div class="tip-icon">💜</div><div><b id="tipTitle">Małe kroki, duży progres</b><p id="tipText">Regularność jest ważniejsza niż perfekcja. Trzymaj się planu i obserwuj średnią masę ciała.</p></div></div></div>
+   <div class="card"><div class="card-head"><h2>Kreatyna</h2><span class="pill">Przypomnienie</span></div><div class="creatine"><div><b style="font-size:13px">Dzisiejsza porcja</b><div class="sub" id="creatineStatus">Odhacz, jeśli już przyjęta</div></div><button class="toggle" id="creatineToggle" onclick="toggleCreatine()" aria-label="Oznacz kreatynę"></button></div><p class="notice">Przypomnienie jest lokalne i nie wysyła powiadomień, gdy aplikacja jest zamknięta. Typowa porcja kreatyny to 3–5 g dziennie; stosuj się do zaleceń specjalisty i etykiety produktu.</p></div>
+  </div>
+ </div>
+</section>
+<section class="view" id="view-food">
+ <div class="card"><div class="card-head"><div><h2>Baza produktów</h2><div class="sub">Wyszukaj produkt lub dodaj własny</div></div><button class="primary" onclick="openCustom()">＋ Własny produkt</button></div><div class="field"><input id="foodSearch" placeholder="Szukaj, np. skyr, płatki owsiane, banan..." oninput="renderFoodDatabase()"></div><div class="tabs" style="margin-top:13px"><button class="tab active" data-cat="Wszystkie" onclick="setCategory(this)">Wszystkie</button><button class="tab" data-cat="Nabiał" onclick="setCategory(this)">Nabiał</button><button class="tab" data-cat="Mięso" onclick="setCategory(this)">Mięso</button><button class="tab" data-cat="Owoce" onclick="setCategory(this)">Owoce</button><button class="tab" data-cat="Produkty" onclick="setCategory(this)">Produkty</button><button class="tab" data-cat="WERONICA" onclick="setCategory(this)">WERONICA</button></div><div class="food-results" id="databaseList"></div><p class="notice">Wartości w bazie są orientacyjne i mogą różnić się zależnie od producenta, wariantu i receptury. Zawsze porównuj je z etykietą opakowania. Produkty marki WERONICA możesz dodać z wartościami z etykiety — nie wpisujemy niezweryfikowanych danych producenta.</p></div>
+</section>
+<section class="view" id="view-stats">
+ <div class="card"><div class="card-head"><h2>Twoje podsumowanie</h2><span class="pill">Dzisiaj</span></div><div class="statline"><span>Kalorie zjedzone</span><b id="sCalories">0 kcal</b></div><div class="statline"><span>Cel kalorii</span><b id="sGoal">—</b></div><div class="statline"><span>Białko</span><b id="sProtein">0 g</b></div><div class="statline"><span>Węglowodany</span><b id="sCarbs">0 g</b></div><div class="statline"><span>Tłuszcze</span><b id="sFats">0 g</b></div></div>
+ <div class="card"><div class="card-head"><h2>Historia ostatnich dni</h2><span class="sub">Dane zapisane na tym urządzeniu</span></div><div id="historyList"></div></div>
+</section>
+<section class="view" id="view-profile">
+ <div class="card"><div class="card-head"><div><h2>Twój profil i cele</h2><div class="sub">Zmień dane, aby przeliczyć plan</div></div><button class="primary" onclick="openSetup()">Edytuj profil</button></div><div id="profileSummary"></div></div>
+ <div class="card"><h2>Eksport i dane</h2><p class="notice">Twoje dane są przechowywane lokalnie w tej przeglądarce. Nie są wysyłane na serwer. Możesz pobrać kopię zapasową lub usunąć wszystkie dane.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><button class="ghost" onclick="exportData()">Pobierz kopię danych</button><button class="ghost" onclick="document.getElementById('importFile').click()">Importuj kopię</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"><button class="ghost" style="color:#ff879
+ /* Mobile-first usability refinements */
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{min-width:320px;overscroll-behavior-y:contain}
+button,input,select{touch-action:manipulation}
+button{min-height:42px}
+.field input,.field select{font-size:16px;min-height:46px}
+.app{width:100%;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.card{min-width:0}
+.meal-main{overflow:hidden}
+.modal-back{align-items:flex-end;padding:0}
+.modal{width:100%;max-width:640px;max-height:min(92dvh,900px);border-radius:23px 23px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.food-results{max-height:34dvh}
+.onboard{padding:12px;align-items:flex-start}
+.setup{margin:auto 0;width:100%;max-width:680px;max-height:calc(100dvh - 24px);overflow:auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.nav{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right));padding-bottom:calc(8px + env(safe-area-inset-bottom));gap:2px}
+.nav button{min-width:0;min-height:54px;padding:7px 5px;font-size:11px;white-space:nowrap}
+.nav span{font-size:19px}
+.top{align-items:flex-start}
+.top-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){
+  .app{padding-top:13px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .top{gap:8px;margin-bottom:15px}
+  .brand{gap:8px;min-width:0}
+  .logo{width:39px;height:39px;flex:0 0 39px;border-radius:13px}
+  .brand h1{font-size:16px}
+  .brand small{font-size:9px;letter-spacing:1px}
+  .top-actions .primary{padding:10px 11px;font-size:12px;white-space:nowrap}
+  .layout{gap:12px}
+  .col{gap:12px}
+  .card{padding:14px;border-radius:17px}
+  .card-head{align-items:flex-start;margin-bottom:13px}
+  .card h2,.card h3{font-size:14px}
+  .calorie-hero{gap:10px}
+  .ring{width:112px;height:112px;flex-basis:112px}
+  .ring svg{width:112px;height:112px}
+  .ring-center strong{font-size:21px}
+  .ring-center span{font-size:9px}
+  .hero-info .big{font-size:22px}
+  .hero-info p{font-size:11px;margin-bottom:9px}
+  .remaining{font-size:10px;padding:7px 8px}
+  .macros{gap:6px;margin-top:13px}
+  .macro{padding:8px 7px;border-radius:11px}
+  .macro-top{font-size:9px}
+  .macro strong{font-size:14px;margin:5px 0}
+  .macro strong small{font-size:10px}
+  .meal{gap:8px;padding:9px}
+  .meal-emoji{width:35px;height:35px;flex:0 0 35px;font-size:17px}
+  .meal-main strong{font-size:12px}
+  .meal-main small{font-size:10px}
+  .meal-kcal{font-size:12px}
+  .delete{min-width:30px}
+  .quick{padding:12px}
+  .quick b{font-size:12px}
+  .statline{font-size:11px}
+  .form-grid{grid-template-columns:1fr;gap:10px}
+  .full{grid-column:auto}
+  .setup h1{font-size:21px}
+  .setup p{font-size:12px}
+}
+@media(max-width:360px){
+  .brand small{display:none}
+  .top-actions .primary{font-size:11px;padding:9px}
+  .ring{width:100px;height:100px;flex-basis:100px}
+  .ring svg{width:100px;height:100px}
+  .ring-center strong{font-size:19px}
+  .hero-info .big{font-size:20px}
+  .nav button{font-size:10px}
+}
+@media(min-width:601px) and (max-width:850px){
+  .app{padding-bottom:100px}
+  .modal-back{align-items:center;padding:16px}
+  .modal{border-radius:23px;width:min(590px,100%);padding:22px}
+}
+
+</style>
+</head>
+<body>
+<div class="loading-screen" id="splash"><div class="splash"><div class="splash-mark">✦</div><h1>YourCalories</h1><p>for everyone · GM Studios</p></div></div>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8c1.4 3.1 3.2 4.8 6.3 6.1-3.1 1.3-4.9 3.1-6.3 6.2-1.3-3.1-3.1-4.9-6.2-6.2C8.9 7.6 10.7 5.9 12 2.8Z" fill="white"/><path d="M18.5 15.5c.6 1.4 1.4 2.2 2.7 2.7-1.3.6-2.1 1.4-2.7 2.8-.6-1.4-1.4-2.2-2.8-2.8 1.4-.5 2.2-1.3 2.8-2.7Z" fill="white" opacity=".8"/></svg></div><div><h1>YourCalories</h1><small>for everyone · GM Studios</small></div></div>
+ <div class="top-actions"><button class="ghost" onclick="openSetup()">⚙ Profil</button><button class="primary" onclick="openFood()">＋ Dodaj posiłek</button></div>
+</header>
+<main>
+<section class="view active" id="view-home">
+ <div class="layout">
+  <div class="col">
+   <div class="card">
+    <div class="card-head"><div><h2>Twój dzisiejszy bilans</h2><div class="today" id="todayLabel"></div></div><span class="pill" id="goalPill">Cel dzienny</span></div>
+    <div class="calorie-hero">
+     <div class="ring"><svg viewBox="0 0 160 160"><defs><linearGradient id="grad"><stop stop-color="#8050d6"/><stop offset="1" stop-color="#d18cff"/></linearGradient></defs><circle class="track" cx="80" cy="80" r="70"/><circle class="progress" id="ringProgress" cx="80" cy="80" r="70"/></svg><div class="ring-center"><strong id="eaten">0</strong><span>kcal zjedzone</span></div></div>
+     <div class="hero-info"><div class="big" id="remaining">—</div><p>pozostało do Twojego celu</p><div class="remaining">✦ Cel: <b id="targetKcal">— kcal</b></div></div>
+    </div>
+    <div class="macros">
+     <div class="macro"><div class="macro-top"><span>Białko</span><span id="proteinPct">0%</span></div><strong><span id="protein">0</span><small> / <span id="proteinGoal">0</span> g</small></strong><div class="bar"><i id="proteinBar"></i></div></div>
+     <div class="macro"><div class="macro-top"><span>Węglowodany</span><span id="carbPct">0%</span></div><strong><span id="carbs">0</span><small> / <span id="carbGoal">0</span> g</small></strong><div class="bar"><i id="carbBar"></i></div></div>
+     <div class="macro"><div class="macro-top"><span>Tłuszcze</span><span id="fatPct">0%</span></div><strong><span id="fats">0</span><small> / <span id="fatGoal">0</span> g</small></strong><div class="bar"><i id="fatBar"></i></div></div>
+    </div>
+   </div>
+   <div class="card"><div class="card-head"><h2>Dziennik posiłków</h2><button class="ghost" onclick="openFood()">＋ Dodaj</button></div><div class="meal-list" id="mealList"></div></div>
+  </div>
+  <div class="col">
+   <div class="card"><div class="card-head"><h2>Szybkie dodawanie</h2><span class="sub">Jedno kliknięcie</span></div><div class="quick-grid">
+    <button class="quick" onclick="openFood('Śniadanie')">🍳<b>Śniadanie</b><span>Dodaj posiłek</span></button>
+    <button class="quick" onclick="openFood('Obiad')">🥗<b>Obiad</b><span>Dodaj posiłek</span></button>
+    <button class="quick" onclick="openFood('Kolacja')">🌙<b>Kolacja</b><span>Dodaj posiłek</span></button>
+    <button class="quick" onclick="openFood('Przekąski')">🍎<b>Przekąska</b><span>Dodaj posiłek</span></button>
+   </div></div>
+   <div class="card"><div class="card-head"><h2>Twój plan</h2><span class="pill" id="goalName">—</span></div><div class="statline"><span>Zapotrzebowanie (TDEE)</span><b id="tdee">—</b></div><div class="statline"><span>Cel kalorii</span><b id="planKcal">—</b></div><div class="statline"><span>Trening</span><b id="training">—</b></div><div class="statline"><span>Wzrost / waga</span><b id="bodyStats">—</b></div></div>
+   <div class="card"><div class="card-head"><h2>Tip na dziś</h2><span>✦</span></div><div class="tip"><div class="tip-icon">💜</div><div><b id="tipTitle">Małe kroki, duży progres</b><p id="tipText">Regularność jest ważniejsza niż perfekcja. Trzymaj się planu i obserwuj średnią masę ciała.</p></div></div></div>
+   <div class="card"><div class="card-head"><h2>Kreatyna</h2><span class="pill">Przypomnienie</span></div><div class="creatine"><div><b style="font-size:13px">Dzisiejsza porcja</b><div class="sub" id="creatineStatus">Odhacz, jeśli już przyjęta</div></div><button class="toggle" id="creatineToggle" onclick="toggleCreatine()" aria-label="Oznacz kreatynę"></button></div><p class="notice">Przypomnienie jest lokalne i nie wysyła powiadomień, gdy aplikacja jest zamknięta. Typowa porcja kreatyny to 3–5 g dziennie; stosuj się do zaleceń specjalisty i etykiety produktu.</p></div>
+  </div>
+ </div>
+</section>
+<section class="view" id="view-food">
+ <div class="card"><div class="card-head"><div><h2>Baza produktów</h2><div class="sub">Wyszukaj produkt lub dodaj własny</div></div><button class="primary" onclick="openCustom()">＋ Własny produkt</button></div><div class="field"><input id="foodSearch" placeholder="Szukaj, np. skyr, płatki owsiane, banan..." oninput="renderFoodDatabase()"></div><div class="tabs" style="margin-top:13px"><button class="tab active" data-cat="Wszystkie" onclick="setCategory(this)">Wszystkie</button><button class="tab" data-cat="Nabiał" onclick="setCategory(this)">Nabiał</button><button class="tab" data-cat="Mięso" onclick="setCategory(this)">Mięso</button><button class="tab" data-cat="Owoce" onclick="setCategory(this)">Owoce</button><button class="tab" data-cat="Produkty" onclick="setCategory(this)">Produkty</button><button class="tab" data-cat="WERONICA" onclick="setCategory(this)">WERONICA</button></div><div class="food-results" id="databaseList"></div><p class="notice">Wartości w bazie są orientacyjne i mogą różnić się zależnie od producenta, wariantu i receptury. Zawsze porównuj je z etykietą opakowania. Produkty marki WERONICA możesz dodać z wartościami z etykiety — nie wpisujemy niezweryfikowanych danych producenta.</p></div>
+</section>
+<section class="view" id="view-stats">
+ <div class="card"><div class="card-head"><h2>Twoje podsumowanie</h2><span class="pill">Dzisiaj</span></div><div class="statline"><span>Kalorie zjedzone</span><b id="sCalories">0 kcal</b></div><div class="statline"><span>Cel kalorii</span><b id="sGoal">—</b></div><div class="statline"><span>Białko</span><b id="sProtein">0 g</b></div><div class="statline"><span>Węglowodany</span><b id="sCarbs">0 g</b></div><div class="statline"><span>Tłuszcze</span><b id="sFats">0 g</b></div></div>
+ <div class="card"><div class="card-head"><h2>Historia ostatnich dni</h2><span class="sub">Dane zapisane na tym urządzeniu</span></div><div id="historyList"></div></div>
+</section>
+<section class="view" id="view-profile">
+ <div class="card"><div class="card-head"><div><h2>Twój profil i cele</h2><div class="sub">Zmień dane, aby przeliczyć plan</div></div><button class="primary" onclick="openSetup()">Edytuj profil</button></div><div id="profileSummary"></div></div>
+ <div class="card"><h2>Eksport i dane</h2><p class="notice">Twoje dane są przechowywane lokalnie w tej przeglądarce. Nie są wysyłane na serwer. Możesz pobrać kopię zapasową lub usunąć wszystkie dane.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><button class="ghost" onclick="exportData()">Pobierz kopię danych</button><button class="ghost" onclick="document.getElementById('importFile').click()">Importuj kopię</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"><button class="ghost" style="color:#ff879
+ 7" onclick="clearData()">Usuń moje dane</button></div></div>
+</section>
+</main>
+<div class="footer">YourCalories · for everyone<br>Aplikacja stworzona przez: <b>GM Studios!</b></div>
+</div>
+<nav class="nav"><button class="active" onclick="showView('home',this)"><span>⌂</span>Start</button><button onclick="showView('food',this)"><span>⌕</span>Produkty</button><button onclick="openFood()"><span>＋</span>Dodaj</button><button onclick="showView('stats',this)"><span>▥</span>Statystyki</button><button onclick="showView('profile',this)"><span>♙</span>Profil</button></nav>
+<div class="modal-back" id="foodModal"><div class="modal"><div class="modal-head"><h2>Dodaj do dziennika</h2><button class="close" onclick="closeModal('foodModal')">✕</button></div><div class="tabs"><button class="tab active" onclick="foodTab('search',this)">Baza produktów</button><button class="tab" onclick="foodTab('manual',this)">Wpisz ręcznie</button></div><div id="foodSearchPane"><div class="form-grid"><div class="field full"><label>WYSZUKAJ PRODUKT</label><input id="modalSearch" placeholder="Np. banan, ryż, kurczak..." oninput="renderModalFoods()"></div></div><div class="food-results" id="modalFoodResults"></div></div><div id="foodManualPane" style="display:none"><div class="form-grid"><div class="field full"><label>NAZWA PRODUKTU</label><input id="mName" placeholder="Np. Domowy obiad"></div><div class="field"><label>ILOŚĆ (G)</label><input id="mGrams" type="number" min="1" value="100"></div><div class="field"><label>KALORIE / 100 G</label><input id="mKcal" type="number" min="0" value="0"></div><div class="field"><label>BIAŁKO / 100 G</label><input id="mProtein" type="number" min="0" step=".1" value="0"></div><div class="field"><label>WĘGLOWODANY / 100 G</label><input id="mCarbs" type="number" min="0" step=".1" value="0"></div><div class="field"><label>TŁUSZCZE / 100 G</label><input id="mFat" type="number" min="0" step=".1" value="0"></div><div class="field"><label>POSIŁEK</label><select id="mMeal"><option>Śniadanie</option><option>Obiad</option><option>Kolacja</option><option>Przekąski</option></select></div></div><button class="primary" style="width:100%;margin-top:15px" onclick="addManualMeal()">Dodaj do dziennika</button></div></div></div>
+<div class="modal-back" id="customModal"><div class="modal"><div class="modal-head"><h2>Dodaj własny produkt</h2><button class="close" onclick="closeModal('customModal')">✕</button></div><div class="form-grid"><div class="field full"><label>NAZWA PRODUKTU</label><input id="cName" placeholder="Np. Domowe frytki"></div><div class="field"><label>KATEGORIA</label><select id="cCategory"><option>Nabiał</option><option>Mięso</option><option>Owoce</option><option>Warzywa</option><option>Produkty</option><option>WERONICA</option></select></div><div class="field"><label>KALORIE / 100 G</label><input id="cKcal" type="number" min="0" value="0"></div><div class="field"><label>BIAŁKO / 100 G</label><input id="cProtein" type="number" min="0" step=".1" value="0"></div><div class="field"><label>WĘGLOWODANY / 100 G</label><input id="cCarbs" type="number" min="0" step=".1" value="0"></div><div class="field"><label>TŁUSZCZE / 100 G</label><input id="cFat" type="number" min="0" step=".1" value="0"></div></div><button class="primary" style="width:100%;margin-top:15px" onclick="saveCustomFood()">Zapisz produkt</button></div></div>
+<div class="onboard" id="onboard"><div class="setup"><div class="setup-logo">✦</div><span class="pill">WITAJ W YOURCALORIES</span><h1>Stwórz swój plan</h1><p>Uzupełnij kilka informacji, aby obliczyć orientacyjne zapotrzebowanie kaloryczne i cele makroskładników.</p><div class="stepdots"><i class="on"></i><i></i><i></i></div>
+<div class="setup-step active"><h3>01 · Podstawowe informacje</h3><div class="form-grid"><div class="field full"><label>IMIĘ (OPCJONALNIE)</label><input id="pName" placeholder="Twoje imię"></div><div class="field"><label>WIEK</label><input id="pAge" type="number" min="15" max="100" placeholder="Np. 25"></div><div class="field"><label>PŁEĆ</label><select id="pSex"><option value="male">Mężczyzna</option><option value="female">Kobieta</option></select></div><div class="field"><label>WZROST (CM)</label><input id="pHeight" type="number" min="120" max="230" placeholder="Np. 180"></div><div class="field"><label>WAGA (KG)</label><input id="pWeight" type="number" min="35" max="300" step=".1" placeholder="Np. 75"></div></div></div>
+<div class="setup-step"><h3>02 · Twój cel i aktywność</h3><div class="form-grid"><div class="field"><label>CEL</label><select id="pGoal"><option value="lose">Redukcja</option><option value="maintain">Utrzymanie wagi</option><option value="gain">Budowanie masy</option></select></div><div class="field"><label>AKTYWNOŚĆ</label><select id="pActivity"><option value="1.2">Siedzący tryb życia</option><option value="1.375">Lekka aktywność</option><option value="1.55">Umiarkowana aktywność</option><option value="1.725">Duża aktywność</option><option value="1.9">Bardzo duża aktywność</option></select></div><div class="field"><label>TRENINGI</label><select id="pTraining" onchange="toggleTrainingFields()"><option value="none">Brak</option><option value="gym">Siłownia</option><option value="calisthenics">Kalistenika</option><option value="both">Siłownia + kalistenika</option></select></div><div class="field" id="daysField"><label>DNI TRENINGOWE / TYDZIEŃ</label><select id="pDays"><option value="1">1 dzień</option><option value="2">2 dni</option><option value="3" selected>3 dni</option><option value="4">4 dni</option><option value="5">5 dni</option><option value="6">6 dni</option></select></div></div></div>
+<div class="setup-step"><h3>03 · Twój plan</h3><div id="previewPlan"></div><p class="notice">Wynik jest szacunkiem, a nie poradą medyczną. Dostosuj plan do swojego samopoczucia i potrzeb.</p></div>
+<div class="setup-actions"><button class="ghost" id="backSetup" onclick="prevStep()">← Wstecz</button><button class="primary" id="nextSetup" onclick="nextStep()">Dalej →</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+7" onclick="clearData()">Usuń moje dane</button></div></div>
+</section>
+</main>
+<div class="footer">YourCalories · for everyone<br>Aplikacja stworzona przez: <b>GM Studios!</b></div>
+</div>
+<nav class="nav"><button class="active" onclick="showView('home',this)"><span>⌂</span>Start</button><button onclick="showView('food',this)"><span>⌕</span>Produkty</button><button onclick="openFood()"><span>＋</span>Dodaj</button><button onclick="showView('stats',this)"><span>▥</span>Statystyki</button><button onclick="showView('profile',this)"><span>♙</span>Profil</button></nav>
+<div class="modal-back" id="foodModal"><div class="modal"><div class="modal-head"><h2>Dodaj do dziennika</h2><button class="close" onclick="closeModal('foodModal')">✕</button></div><div class="tabs"><button class="tab active" onclick="foodTab('search',this)">Baza produktów</button><button class="tab" onclick="foodTab('manual',this)">Wpisz ręcznie</button></div><div id="foodSearchPane"><div class="form-grid"><div class="field full"><label>WYSZUKAJ PRODUKT</label><input id="modalSearch" placeholder="Np. banan, ryż, kurczak..." oninput="renderModalFoods()"></div></div><div class="food-results" id="modalFoodResults"></div></div><div id="foodManualPane" style="display:none"><div class="form-grid"><div class="field full"><label>NAZWA PRODUKTU</label><input id="mName" placeholder="Np. Domowy obiad"></div><div class="field"><label>ILOŚĆ (G)</label><input id="mGrams" type="number" min="1" value="100"></div><div class="field"><label>KALORIE / 100 G</label><input id="mKcal" type="number" min="0" value="0"></div><div class="field"><label>BIAŁKO / 100 G</label><input id="mProtein" type="number" min="0" step=".1" value="0"></div><div class="field"><label>WĘGLOWODANY / 100 G</label><input id="mCarbs" type="number" min="0" step=".1" value="0"></div><div class="field"><label>TŁUSZCZE / 100 G</label><input id="mFat" type="number" min="0" step=".1" value="0"></div><div class="field"><label>POSIŁEK</label><select id="mMeal"><option>Śniadanie</option><option>Obiad</option><option>Kolacja</option><option>Przekąski</option></select></div></div><button class="primary" style="width:100%;margin-top:15px" onclick="addManualMeal()">Dodaj do dziennika</button></div></div></div>
+<div class="modal-back" id="customModal"><div class="modal"><div class="modal-head"><h2>Dodaj własny produkt</h2><button class="close" onclick="closeModal('customModal')">✕</button></div><div class="form-grid"><div class="field full"><label>NAZWA PRODUKTU</label><input id="cName" placeholder="Np. Domowe frytki"></div><div class="field"><label>KATEGORIA</label><select id="cCategory"><option>Nabiał</option><option>Mięso</option><option>Owoce</option><option>Warzywa</option><option>Produkty</option><option>WERONICA</option></select></div><div class="field"><label>KALORIE / 100 G</label><input id="cKcal" type="number" min="0" value="0"></div><div class="field"><label>BIAŁKO / 100 G</label><input id="cProtein" type="number" min="0" step=".1" value="0"></div><div class="field"><label>WĘGLOWODANY / 100 G</label><input id="cCarbs" type="number" min="0" step=".1" value="0"></div><div class="field"><label>TŁUSZCZE / 100 G</label><input id="cFat" type="number" min="0" step=".1" value="0"></div></div><button class="primary" style="width:100%;margin-top:15px" onclick="saveCustomFood()">Zapisz produkt</button></div></div>
+<div class="onboard" id="onboard"><div class="setup"><div class="setup-logo">✦</div><span class="pill">WITAJ W YOURCALORIES</span><h1>Stwórz swój plan</h1><p>Uzupełnij kilka informacji, aby obliczyć orientacyjne zapotrzebowanie kaloryczne i cele makroskładników.</p><div class="stepdots"><i class="on"></i><i></i><i></i></div>
+<div class="setup-step active"><h3>01 · Podstawowe informacje</h3><div class="form-grid"><div class="field full"><label>IMIĘ (OPCJONALNIE)</label><input id="pName" placeholder="Twoje imię"></div><div class="field"><label>WIEK</label><input id="pAge" type="number" min="15" max="100" placeholder="Np. 25"></div><div class="field"><label>PŁEĆ</label><select id="pSex"><option value="male">Mężczyzna</option><option value="female">Kobieta</option></select></div><div class="field"><label>WZROST (CM)</label><input id="pHeight" type="number" min="120" max="230" placeholder="Np. 180"></div><div class="field"><label>WAGA (KG)</label><input id="pWeight" type="number" min="35" max="300" step=".1" placeholder="Np. 75"></div></div></div>
+<div class="setup-step"><h3>02 · Twój cel i aktywność</h3><div class="form-grid"><div class="field"><label>CEL</label><select id="pGoal"><option value="lose">Redukcja</option><option value="maintain">Utrzymanie wagi</option><option value="gain">Budowanie masy</option></select></div><div class="field"><label>AKTYWNOŚĆ</label><select id="pActivity"><option value="1.2">Siedzący tryb życia</option><option value="1.375">Lekka aktywność</option><option value="1.55">Umiarkowana aktywność</option><option value="1.725">Duża aktywność</option><option value="1.9">Bardzo duża aktywność</option></select></div><div class="field"><label>TRENINGI</label><select id="pTraining" onchange="toggleTrainingFields()"><option value="none">Brak</option><option value="gym">Siłownia</option><option value="calisthenics">Kalistenika</option><option value="both">Siłownia + kalistenika</option></select></div><div class="field" id="daysField"><label>DNI TRENINGOWE / TYDZIEŃ</label><select id="pDays"><option value="1">1 dzień</option><option value="2">2 dni</option><option value="3" selected>3 dni</option><option value="4">4 dni</option><option value="5">5 dni</option><option value="6">6 dni</option></select></div></div></div>
+<div class="setup-step"><h3>03 · Twój plan</h3><div id="previewPlan"></div><p class="notice">Wynik jest szacunkiem, a nie poradą medyczną. Dostosuj plan do swojego samopoczucia i potrzeb.</p></div>
+<div class="setup-actions"><button class="ghost" id="backSetup" onclick="prevStep()">← Wstecz</button><button class="primary" id="nextSetup" onclick="nextStep()">Dalej →</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
